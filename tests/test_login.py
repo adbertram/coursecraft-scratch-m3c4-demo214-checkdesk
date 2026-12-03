@@ -10,3 +10,13 @@ def test_login_returns_session():
 def test_login_requires_password():
     result = login("dev@globomantics.com", "")
     assert result == {"ok": False, "error": "Password is required"}
+
+
+def test_login_requires_email():
+    result = login("", "hunter2")
+    assert result == {"ok": False, "error": "Email is required"}
+
+
+def test_login_rejects_whitespace_email():
+    result = login("   ", "hunter2")
+    assert result == {"ok": False, "error": "Email is required"}
